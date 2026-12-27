@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إتقان BAC 2027</title>
+<meta name="claude:search" content="موقع مراجعة للبكالوريا الجزائرية 2027 باسم إتقان. يبدأ باختيار الشعبة، ثم ملخصات الدروس لكل مادة، وروابط مواضيع البكالوريا السابقة، وحاسبة المعدل، ومؤقت تركيز، وقائمة مهام. فيه مظهر داكن ومظهر فاتح أبيض وأصفر.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--paper:#12162b;--surface:#1a2040;--s2:#232a52;--ink:#9db4ff;--text:#e9ecf7;--muted:#a3a9c4;--line:#2f3862;--mark:#c9a800;--btn:#9db4ff;--btnt:#12162b;--danger:#ff8a80;--ok:#6fd9a3;color-scheme:dark}
+:root[data-theme="light"]{--paper:#fff;--surface:#fff;--s2:#fff6c9;--ink:#6b5200;--text:#1d1d1d;--muted:#5f5a45;--line:#f0e2a0;--mark:#ffd400;--btn:#ffd400;--btnt:#1d1d1d;--danger:#b3261e;--ok:#17734a;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}html{scroll-padding-top:60px}
+body{margin:0;font-family:Cairo,system-ui,Tahoma,sans-serif;line-height:1.8;background:var(--paper);color:var(--text);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.2;margin:24px 0 6px;color:var(--ink);font-weight:800}
+h1 span{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 6px;color:var(--text)}
+h2{margin:0 0 12px;font-size:1.5rem;color:var(--ink)}section{padding-top:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:14px;box-shadow:3px 3px 0 var(--ink)}
+.card h3{margin:0;font-size:1.05rem}.card p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{background:var(--mark);color:#1b1b1b;border-radius:4px;padding:0 8px;font-size:.85rem;font-weight:600}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:6px;border:1.5px solid var(--ink);background:var(--btn);color:var(--btnt);padding:4px 14px;font-weight:600}
+.sec{background:transparent;color:var(--ink)}.sec.on{background:var(--btn);color:var(--btnt)}
+.danger{background:transparent;color:var(--danger);border-color:var(--danger);padding:2px 10px}
+select,input[type=text],input[type=number]{background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:5px 10px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;padding:2px 14px;border:1.5px solid var(--ink);border-radius:999px}
+a{color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1.5px solid var(--ink)}
+th,td{padding:6px 12px;text-align:start;border-bottom:1px solid var(--line)}td input{width:90px}
+.big{font-size:clamp(3rem,16vw,5rem);font-weight:800;color:var(--ink);direction:ltr;text-align:center;line-height:1.1}
+#taskList{list-style:none;padding:0;display:grid;gap:8px}
+#taskList li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px}
+.done{text-decoration:line-through;color:var(--muted)}.note{color:var(--muted);font-size:.9rem}
+#app{display:none}
+</style></head><body><div class="wrap">
+
+<div id="pick">
+  <h1>إتقان <span>BAC 2027</span></h1>
+  <h2>ما هي شعبتك؟</h2>
+  <div class="grid" id="streams"></div>
+  <p class="note">المعاملات وقوائم الدروس تقريبية، تحقق منها في المنهاج الرسمي على موقع وزارة التربية.</p>
+</div>
+
+<div id="app">
+  <div class="top"><div class="row"><h1 style="margin:0;font-size:1.8rem">إتقان <span>2027</span></h1><span class="badge" id="streamBadge"></span></div>
+  <div class="row"><button class="sec" onclick="toggleTheme()" id="themeBtn">☀️ فاتح</button><button class="sec" onclick="backToPick()">تغيير الشعبة</button></div></div>
+  <nav><a href="#subjects">المواد</a><a href="#lessons">الدروس</a><a href="#exams">المواضيع</a><a href="#calc">المعدل</a><a href="#focus">التركيز</a><a href="#tasks">المهام</a></nav>
+
+  <section id="subjects"><h2>المواد ومعاملاتها</h2><div class="grid" id="subjectsGrid"></div></section>
+
+  <section id="lessons"><h2>ملخص الدروس</h2>
+    <div class="row"><label>المادة <select id="lsSub" onchange="fillLessons()"></select></label>
+    <label>الدرس <select id="lsLesson" onchange="showLesson()"></select></label></div>
+    <div class="card" id="lessonBox" style="margin-top:12px"></div></section>
+
+  <section id="exams"><h2>البكالوريات السابقة والمواضيع</h2>
+    <div class="row"><label>المادة <select id="exSub" onchange="renderExams()"></select></label></div>
+    <p class="note">اختر السنة لتفتح صفحة مواضيع تلك السنة لشعبتك وتصحيحاتها بصيغة PDF على موقع الدراسة الجزائري (موقع غير رسمي). المصادر الرسمية: <a href="https://www.onec.dz" target="_blank" rel="noopener">الديوان الوطني للامتحانات</a> · <a href="https://www.education.gov.dz" target="_blank" rel="noopener">وزارة التربية</a> · <a href="https://onefd.edu.dz" target="_blank" rel="noopener">التعليم عن بعد</a></p>
+    <div class="row" id="years"></div></section>
+
+  <section id="calc"><h2>حاسبة المعدل</h2>
+    <table><thead><tr><th>المادة</th><th>المعامل</th><th>العلامة /20</th></tr></thead><tbody id="calcBody"></tbody></table>
+    <div class="row" style="margin-top:10px"><button onclick="calculateAverage()">احسب</button><button class="sec" onclick="resetCalc()">مسح</button></div>
+    <p id="calcResult" style="font-size:1.4rem;font-weight:800;color:var(--ink)">المعدل: -- / 20</p></section>
+
+  <section id="focus"><h2>مؤقت التركيز</h2><div class="card" style="text-align:center">
+    <div class="big" id="timerDisplay">25:00</div>
+    <div class="row" style="justify-content:center"><button onclick="startTimer()">ابدأ</button><button class="sec" onclick="pauseTimer()">إيقاف</button>
+    <button class="sec" onclick="resetTimer(25)">25</button><button class="sec" onclick="resetTimer(50)">50</button><button class="sec" onclick="resetTimer(5)">استراحة 5</button><button class="sec" onclick="beep()">🔔 جرّب الصوت</button></div>
+    <p id="timerMsg" style="color:var(--ok);font-weight:600;min-height:1.8em"></p></div></section>
+
+  <section id="tasks"><h2>مهام المراجعة</h2>
+    <form class="row" onsubmit="addTask(event)"><select id="taskSubject"></select>
+    <input type="text" id="taskText" placeholder="مثال: حل تمارين الدوال" style="flex:1;min-width:170px" required><button type="submit">أضف</button></form>
+    <ul id="taskList"></ul><p class="note" id="taskNote">اضغط على المهمة لتعليمها كمنجزة.</p></section>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=[['علوم طبيعية',5],['رياضيات',5],['فيزياء',5],['لغة عربية',3],['فلسفة',2],['تاريخ وجغرافيا',2],['لغة إنجليزية',2],['لغة فرنسية',2],['تربية إسلامية',2],['تربية بدنية',1]];
+const STREAMS={
+'علوم تجريبية':C,
+'رياضيات':[['رياضيات',7],['فيزياء',6],['علوم طبيعية',2],['لغة عربية',3],['فلسفة',2],['تاريخ وجغرافيا',2],['لغة إنجليزية',2],['لغة فرنسية',2],['تربية إسلامية',2],['تربية بدنية',1]],
+'تقني رياضي':[['تكنولوجيا',7],['رياضيات',5],['فيزياء',5],['لغة عربية',2],['فلسفة',2],['تاريخ وجغرافيا',2],['لغة إنجليزية',2],['لغة فرنسية',2],['تربية إسلامية',2],['تربية بدنية',1]],
+'تسيير واقتصاد':[['تسيير محاسبي ومالي',5],['اقتصاد ومناجمنت',5],['رياضيات',5],['قانون',2],['لغة عربية',3],['فلسفة',2],['تاريخ وجغرافيا',4],['لغة إنجليزية',2],['لغة فرنسية',2],['تربية إسلامية',2],['تربية بدنية',1]],
+'آداب وفلسفة':[['لغة عربية',6],['فلسفة',6],['تاريخ وجغرافيا',4],['لغة إنجليزية',3],['لغة فرنسية',3],['تربية إسلامية',2],['رياضيات',2],['تربية بدنية',1]],
+'لغات أجنبية':[['لغة عربية',5],['لغة إنجليزية',5],['لغة فرنسية',5],['لغة أجنبية ثالثة',3],['فلسفة',2],['تاريخ وجغرافيا',3],['تربية إسلامية',2],['تربية بدنية',1]]};
+const L={
+'علوم طبيعية':[['تركيب البروتين','النسخ في النواة ثم الترجمة في الريبوسوم، والشفرة الوراثية.'],['بنية البروتين ووظيفته','الإنزيمات والتخصص الوظيفي وعوامل النشاط.'],['المناعة','الاستجابة النوعية وغير النوعية والذاكرة المناعية.'],['الاتصال العصبي','الكمون والمشبك ونقل الرسالة العصبية.'],['التكتونيك','حركة الصفائح وأنواع الحدود والظواهر الجيولوجية.']],
+'رياضيات':[['الدوال الأسية واللوغاريتمية','النهايات والاشتقاق ودراسة التغيرات والمناقشة البيانية.'],['المتتاليات','الحسابية والهندسية والاستدلال بالتراجع والنهايات.'],['الأعداد المركبة','الشكل الجبري والمثلثي والتحويلات النقطية.'],['الاحتمالات','قوانين الاحتمال والتعداد والأمل الرياضي.'],['التكامل','الدالة الأصلية وحساب المساحات والحجوم.']],
+'فيزياء':[['ثنائي القطب RC','الشحن والتفريغ وثابت الزمن τ=RC.'],['ثنائي القطب RL','نمو التيار وثابت الزمن τ=L/R.'],['الميكانيك','القانون الثاني لنيوتن والسقوط والحركات.'],['التحولات النووية','التناقص الإشعاعي والطاقة والنقص الكتلي.'],['التطورات الرتيبة','السرعة الحجمية وعوامل التفاعل والتوازن.']],
+'لغة عربية':[['النص الأدبي','التحليل: الفكرة والأسلوب والبناء والشواهد.'],['التعبير الكتابي','المقدمة والعرض والخاتمة مع الحجج.'],['البلاغة','الصور البيانية والمحسنات.'],['النحو والصرف','الإعراب والتوابع والمشتقات.']],
+'فلسفة':[['المقالة الجدلية','المقدمة وعرض الأطروحتين ثم التركيب.'],['الاستقصاء بالوضع','فهم السؤال واستخراج الإشكالية.'],['الحرية والمسؤولية','الإنسان بين الحتمية والاختيار.'],['المعرفة والحقيقة','العقل والتجربة وأصل المفاهيم.']],
+'تاريخ وجغرافيا':[['الحرب الباردة','الكتلتان وأزمات العالم وسياسة الانفراج.'],['الثورة الجزائرية','الأسباب والتنظيم والتدويل والاستقلال.'],['التكتلات الاقتصادية','أمثلة وأهدافها ودور العولمة.'],['الخرائط','قراءة وتحليل الوثائق الجغرافية.']],
+'لغة إنجليزية':[['Grammar','الأزمنة والمبني للمجهول والشرط.'],['Writing','الفقرة والرسالة والترتيب المنطقي.'],['Reading','فهم النص واستخراج الأفكار.']],
+'لغة فرنسية':[['Compréhension','فهم النص الحجاجي والسردي.'],['Expression écrite','بناء الفقرة والحجج.'],['Grammaire','الأزمنة والروابط المنطقية.']],
+'تربية إسلامية':[['القرآن','الآيات المقررة وتفسيرها.'],['الحديث','الأحاديث المقررة وفوائدها.'],['العقيدة والفقه','أركان الإيمان والمعاملات.']]};
+
+let stream='',theme='dark',tasks=[],timerId=null,seconds=1500;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const subs=()=>STREAMS[stream];
+const subNames=()=>subs().map(s=>s[0]);
+
+Object.keys(STREAMS).forEach(n=>{const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<h3>${n}</h3>`;const b=document.createElement('button');b.style.marginTop='10px';b.textContent='اختيار';
+ b.onclick=()=>enter(n);d.appendChild(b);$('streams').appendChild(d)});
+
+function opts(el,arr){el.innerHTML='';arr.forEach(v=>{const o=document.createElement('option');o.value=o.textContent=v;el.appendChild(o)})}
+function enter(n){stream=n;store.set('itqan_stream',n);$('pick').style.display='none';$('app').style.display='block';
+ $('streamBadge').textContent=n;
+ $('subjectsGrid').innerHTML='';subs().forEach(([name,coef])=>{const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<div class="row" style="justify-content:space-between"><h3></h3><span class="badge">معامل ${coef}</span></div>`;
+  d.querySelector('h3').textContent=name;$('subjectsGrid').appendChild(d)});
+ opts($('lsSub'),subNames());opts($('exSub'),subNames());opts($('taskSubject'),['عام',...subNames()]);fillLessons();renderExams();
+ $('calcBody').innerHTML='';subs().forEach(([name,coef],i)=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${name}</td><td>${coef}</td><td><input type="number" id="mark_${i}" min="0" max="20" step="0.25" inputmode="decimal"></td>`;$('calcBody').appendChild(tr)});
+ resetCalc();window.scrollTo(0,0)}
+function backToPick(){$('app').style.display='none';$('pick').style.display='block';window.scrollTo(0,0)}
+
+function fillLessons(){const l=L[$('lsSub').value]||[];opts($('lsLesson'),l.map(x=>x[0]));showLesson()}
+function showLesson(){const s=$('lsSub').value,l=(L[s]||[]).find(x=>x[0]===$('lsLesson').value),b=$('lessonBox');b.innerHTML='';
+ const h=document.createElement('h3'),p=document.createElement('p');
+ if(!l){h.textContent=s;p.innerHTML='لم أضف دروس هذه المادة بعد. راجع المنهاج الرسمي على <a href="https://www.education.gov.dz" target="_blank" rel="noopener">موقع وزارة التربية</a>.'}
+ else{h.textContent=l[0];p.textContent=l[1]}b.append(h,p)}
+
+function renderExams(){const s=$('exSub').value,y=$('years');y.innerHTML='';
+ for(let yr=2026;yr>=2012;yr--){const a=document.createElement('a');a.className='badge';a.style.textDecoration='none';a.textContent=yr;
+  a.target='_blank';a.rel='noopener';
+  a.href='https://www.google.com/search?q='+encodeURIComponent(`موضوع بكالوريا ${yr} ${s} شعبة ${stream} الجزائر`);y.appendChild(a)}}
+
+function calculateAverage(){let sum=0,cs=0;subs().forEach(([n,c],i)=>{const v=parseFloat($('mark_'+i).value);if(!isNaN(v)){sum+=Math.min(20,Math.max(0,v))*c;cs+=c}});
+ if(!cs){$('calcResult').textContent='أدخل علامة واحدة على الأقل';return}
+ const a=(sum/cs).toFixed(2);$('calcResult').textContent=`المعدل: ${a} / 20 ${a>=10?'🎉':''}`}
+function resetCalc(){subs().forEach((s,i)=>{$('mark_'+i).value=''});$('calcResult').textContent='المعدل: -- / 20'}
+
+function renderTimer(){$('timerDisplay').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function startTimer(){if(timerId)return;$('timerMsg').textContent='';timerId=setInterval(()=>{if(seconds>0){seconds--;renderTimer()}else{pauseTimer();$('timerMsg').textContent='انتهت الجلسة! خذ استراحة قصيرة.'}},1000)}
+function pauseTimer(){clearInterval(timerId);timerId=null}
+function resetTimer(m){pauseTimer();$('timerMsg').textContent='';seconds=m*60;renderTimer()}
+
+try{tasks=JSON.parse(store.get('itqan_tasks')||'[]')}catch(e){tasks=[]}if(!Array.isArray(tasks))tasks=[];
+function renderTasks(){const ul=$('taskList');ul.innerHTML='';tasks.forEach((t,i)=>{const li=document.createElement('li'),r=document.createElement('div');
+ r.className='row';r.style.cursor='pointer';r.style.flex='1';r.onclick=()=>{tasks[i].done=!tasks[i].done;saveT()};
+ const b=document.createElement('span');b.className='badge';b.textContent=t.subject;const x=document.createElement('span');x.className=t.done?'done':'';x.textContent=t.text;r.append(b,x);
+ const d=document.createElement('button');d.className='danger';d.textContent='حذف';d.onclick=()=>{tasks.splice(i,1);saveT()};li.append(r,d);ul.appendChild(li)})}
+function saveT(){store.set('itqan_tasks',JSON.stringify(tasks));renderTasks()}
+function addTask(e){e.preventDefault();const t=$('taskText').value.trim();if(!t)return;tasks.push({subject:$('taskSubject').value,text:t,done:false});$('taskText').value='';saveT()}
+renderTasks();
+
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);$('themeBtn').textContent=theme==='dark'?'☀️ فاتح':'🌙 داكن'}
+function toggleTheme(){theme=theme==='dark'?'light':'dark';store.set('itqan_theme',theme);applyTheme()}
+theme=store.get('itqan_theme')==='light'?'light':'dark';applyTheme();
+const LF={
+'رياضيات':[
+['الدوال الأسية واللوغاريتمية','دراسة دالة: التعريف، النهايات، الاشتقاق، جدول التغيرات، ثم الرسم والمناقشة.',
+['ln(ab) = ln a + ln b','ln(a/b) = ln a − ln b','ln(aⁿ) = n·ln a','e^(a+b) = eᵃ·eᵇ','(ln x)′ = 1/x ، (ln u)′ = u′/u','(eᵘ)′ = u′·eᵘ','النهايات: lim eˣ/x = +∞ عند +∞ ، lim x·eˣ = 0 عند −∞','lim ln x / x = 0 عند +∞ ، lim x·ln x = 0 عند 0⁺ ، lim (eˣ−1)/x = 1 عند 0'],
+['مجموعة التعريف','المستقيم المقارب (أفقي/مائل/عمودي)','جدول التغيرات','المماس: y = f′(a)(x−a) + f(a)','المناقشة البيانية: حلول f(x)=m'],
+'ابدأ بمجموعة التعريف، ثم النهايات واستنتج المقاربات، ثم f′ وإشارتها، وأخيرًا ارسم المنحنى.'],
+['المتتاليات','الحسابية والهندسية والاستدلال بالتراجع ودراسة التقارب.',
+['حسابية: uₙ = u₀ + n·r ، المجموع = (عدد الحدود)(الأول+الأخير)/2','هندسية: uₙ = u₀·qⁿ ، المجموع = u₀(1 − qⁿ⁺¹)/(1 − q)','إذا |q| < 1 فإن qⁿ → 0','متتالية متزايدة ومحدودة من الأعلى فهي متقاربة'],
+['الحد العام','الأساس q والفرق r','رتيبة، محدودة، متقاربة','الاستدلال بالتراجع'],
+'التراجع: تحقق من الخاصية عند n₀، افترضها عند n، أثبتها عند n+1. لإثبات الرتابة ادرس uₙ₊₁ − uₙ.'],
+['الأعداد المركبة','الشكل الجبري والمثلثي والأسي، والتحويلات النقطية.',
+['z = a + ib ، |z| = √(a² + b²) ، z·z̄ = |z|²','z = r(cosθ + i·sinθ) = r·e^(iθ)','|z₁z₂| = |z₁||z₂| ، arg(z₁z₂) = arg z₁ + arg z₂','موافر: (cosθ + i·sinθ)ⁿ = cos nθ + i·sin nθ','معادلة من الدرجة 2 بـ Δ < 0: z = (−b ± i√(−Δ)) / 2a','دوران مركزه ω وزاويته θ: z′ − ω = e^(iθ)(z − ω)'],
+['الجزء الحقيقي والتخيلي','المرافق z̄','الطويلة والعمدة','اللاحقة'],
+'لإثبات أن مثلثًا متساوي الأضلاع أو قائم احسب النسبة (z_C−z_A)/(z_B−z_A) وحلل طويلتها وعمدتها.'],
+['الاحتمالات','الاحتمال الشرطي والتعداد والمتغير العشوائي.',
+['P(A∪B) = P(A) + P(B) − P(A∩B)','P(A|B) = P(A∩B) / P(B)','الاحتمالات الكلية: P(B) = P(A)·P(B|A) + P(Ā)·P(B|Ā)','C(n,p) = n! / (p!(n−p)!)','ثنائي الحد: P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ','E(X) = Σ xᵢpᵢ ، V(X) = E(X²) − E(X)²','ثنائي الحد: E = np ، V = np(1−p)'],
+['حادثتان مستقلتان','قانون الاحتمال','الأمل الرياضي','التباين والانحراف المعياري'],
+'ارسم شجرة الاحتمالات ودوّن عليها كل الفروع، ثم طبّق قانون الاحتمالات الكلية.'],
+['الحساب التكاملي','الدوال الأصلية وحساب التكامل والمساحات والحجوم.',
+['∫ u′·uⁿ = uⁿ⁺¹/(n+1) ، ∫ u′/u = ln|u| ، ∫ u′·eᵘ = eᵘ','التكامل بالتجزئة: ∫ u·v′ = [u·v] − ∫ u′·v','المساحة بين منحنيين = ∫ |f − g| dx','الحجم الدوراني = π∫ f(x)² dx','القيمة المتوسطة = (1/(b−a))∫ f'],
+['دالة أصلية','التكامل المحدود','المساحة بوحدة المساحة'],
+'حوّل المساحة إلى وحدة cm² بضرب النتيجة في ||i||·||j||.']],
+'فيزياء':[
+['ثنائي القطب RC','شحن وتفريغ المكثفة في دارة RC.',
+['q = C·u_C ، i = dq/dt = C·du_C/dt','ثابت الزمن: τ = R·C','الشحن: u_C = E(1 − e^(−t/τ))','التفريغ: u_C = E·e^(−t/τ)','الطاقة المخزنة: E_C = ½·C·u_C²','بعد 5τ تقريبًا ينتهي الشحن'],
+['المكثفة','السعة C (فاراد)','النظام الانتقالي والدائم','المماس عند المبدأ يقطع المقارب عند t = τ'],
+'اكتب قانون جمع التوترات، ثم المعادلة التفاضلية، وتحقق من الحل بالتعويض.'],
+['ثنائي القطب RL','نمو وتلاشي التيار في وشيعة.',
+['u_L = L·di/dt + r·i','τ = L/R','النمو: i = (E/R)(1 − e^(−t/τ))','الطاقة المخزنة: E_L = ½·L·i²'],
+['الوشيعة','الذاتية L (هنري)','المقاومة الداخلية r','ظاهرة التحريض'],
+'عند الغلق التيار يتزايد تدريجيًا لأن الوشيعة تعاكس تغيّره.'],
+['الميكانيك','القانون الثاني لنيوتن والسقوط.',
+['ΣF = m·a','الثقل: P = m·g','قذيفة: x = v₀cosα·t ، y = −½g·t² + v₀sinα·t','مع احتكاك لزج: f = k·v وتوجد سرعة حدية'],
+['الجملة والمرجع','القوى الخارجية','السرعة الحدية','طريقة أولر'],
+'حدد الجملة والمرجع الغاليلي، ومثّل القوى، ثم أسقط القانون الثاني على المحاور.'],
+['التحولات النووية','النشاط الإشعاعي والطاقة.',
+['N(t) = N₀·e^(−λt)','t½ = ln2 / λ','النشاط: A = λ·N','انحفاظ العدد الشحني Z والكتلي A','النقص الكتلي: Δm = Σm(المتفاعلات) − Σm(النواتج)','E = |Δm|·c² ، 1u = 931.5 MeV/c²'],
+['النظير','نصف العمر','طاقة الربط','الانشطار والاندماج'],
+'وحّد الوحدات قبل التعويض: الكتلة بـ u أو kg وفق المعطيات.'],
+['التطور الرتيب','المتابعة الزمنية والتوازن الكيميائي.',
+['السرعة الحجمية: v = (1/V)·dx/dt','pH = −log[H₃O⁺]','Qᵣ,éq = K ثابت التوازن','K = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ)','Ka = [A⁻][H₃O⁺]/[AH]'],
+['جدول التقدم','التقدم الأعظمي','المتفاعل المحد','نصف زمن التفاعل'],
+'أنشئ جدول التقدم دائمًا قبل أي حساب.']],
+'علوم طبيعية':[
+['تركيب البروتين','من الجين إلى البروتين.',
+['النسخ: ADN ← ARNm في النواة بإنزيم ARN بوليميراز','الترجمة: ARNm ← سلسلة ببتيدية في الريبوسوم','كل ثلاثية نكليوتيدات (رامزة) تقابل حمضًا أمينيًا','الشفرة الوراثية: شاملة ومتحللة وغير متداخلة'],
+['الجين','الرامزة والرامزة المضادة','ARNt','الريبوسوم','الطفرة'],
+'في الطفرة قارن بين تسلسل ADN العادي والمتغير ثم حدد أثر الطفرة على البروتين.'],
+['بنية البروتين ووظيفته','العلاقة بين الشكل والوظيفة.',
+['بنية أولية ← ثانوية ← ثلاثية ← رباعية','الإنزيم يتميز بالتخصص للركيزة وللتفاعل','يتأثر النشاط الإنزيمي بدرجة الحرارة وpH'],
+['الموقع الفعال','الركيزة','الوسيط الحيوي','التخصص الوظيفي'],
+'اربط دائمًا تغيّر البنية الفراغية بتغيّر الوظيفة.'],
+['المناعة','الدفاع عن الذات.',
+['غير نوعية: بلعمة والتهاب','نوعية خلطية: LB ← بلازميات ← أجسام مضادة','نوعية خلوية: LT8 ← LTc تحطم الخلايا المصابة','ذاكرة مناعية: استجابة ثانوية أسرع وأقوى'],
+['المستضد','الجسم المضاد','اللمفاويات','التلقيح والمصل'],
+'عند تحليل وثيقة حدد هل الاستجابة أولية أم ثانوية ومن هي الخلية المسؤولة.'],
+['الاتصال العصبي','نقل الرسالة العصبية.',
+['كمون الراحة ≈ −70 mV','كمون العمل يتولد عند بلوغ العتبة','المشبك: ناقل كيميائي يعبر الشق المشبكي'],
+['العصبون','المشبك','الناقل العصبي','الاستقطاب وعكس الاستقطاب'],
+'قراءة منحنى الكمون: حدد الراحة، العتبة، الذروة، ثم العودة.'],
+['التكتونيك','حركة الصفائح.',
+['حد متباعد: ظهرة وسط محيطية','حد متقارب: انغراس أو تصادم','حد محافظ: صدع تحويلي'],
+['الغلاف الصخري','الستار','الانغراس','النشاط الزلزالي والبركاني'],
+'استعمل الوثائق: توزع الزلازل والبراكين يحدد حدود الصفائح.']]
+};
+function fillLessons(){const s=$('lsSub').value;opts($('lsLesson'),(LF[s]||L[s]||[]).map(x=>x[0]));showLesson()}
+function showLesson(){const s=$('lsSub').value,l=(LF[s]||L[s]||[]).find(x=>x[0]===$('lsLesson').value),b=$('lessonBox');b.innerHTML='';
+ if(!l){b.innerHTML='<h3></h3><p>لم أضف دروس هذه المادة بعد. راجع المنهاج الرسمي على <a href="https://www.education.gov.dz" target="_blank" rel="noopener">موقع وزارة التربية</a>.</p>';b.querySelector('h3').textContent=s;return}
+ const add=(t,tag)=>{const e=document.createElement(tag||'p');e.textContent=t;b.appendChild(e);return e};
+ add(l[0],'h3');add(l[1]);
+ const lst=(title,arr)=>{if(!arr||!arr.length)return;const h=add(title,'h4');h.style.cssText='margin:14px 0 4px;color:var(--ink)';const ul=document.createElement('ul');ul.style.cssText='margin:0;padding-inline-start:20px';arr.forEach(x=>{const li=document.createElement('li');li.textContent=x;li.style.cssText='margin:3px 0;unicode-bidi:plaintext';ul.appendChild(li)});b.appendChild(ul)};
+ lst('القوانين',l[2]);lst('المصطلحات',l[3]);
+ if(l[4]){const h=add('المنهجية','h4');h.style.cssText='margin:14px 0 4px;color:var(--ink)';add(l[4])}}
+
+function renderExams(){const y=$('years');y.innerHTML='';
+ for(let yr=2026;yr>=2015;yr--){const a=document.createElement('a');a.className='badge';a.style.cssText='text-decoration:none;padding:2px 12px';a.textContent=yr;a.target='_blank';a.rel='noopener';
+  a.href='https://eddirasa.com/tag/'+encodeURIComponent('مواضيع بكالوريا '+yr+' '+stream).replace(/%20/g,'-')+'/';y.appendChild(a)}}
+
+let actx=null;
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+ [0,0.35,0.7,1.2,1.55,1.9].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=d<1?880:1175;o.connect(g);g.connect(actx.destination);
+  const t=actx.currentTime+d;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.28);o.start(t);o.stop(t+0.3)})}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+function startTimer(){if(timerId)return;
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}
+ $('timerMsg').textContent='';timerId=setInterval(()=>{if(seconds>0){seconds--;renderTimer()}else{pauseTimer();$('timerMsg').textContent='انتهت الجلسة! خذ استراحة قصيرة.';beep()}},1000)}
+</script></body></html>
